@@ -1,0 +1,35 @@
+{
+  "name": "DIW 26/27 - React e Next.js",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dsznajder.es7-react-js-snippets",
+        "bradlc.vscode-tailwindcss",
+        "esbenp.prettier-vscode",
+        "dbaeumer.vscode-eslint",
+        "vscode-icons-team.vscode-icons",
+        "-GitHub.copilot",
+        "-GitHub.copilot-chat"
+      ],
+      "settings": {
+        "chat.disableAIFeatures": true,
+        "chat.commandCenter.enabled": false,
+        "github.copilot.enable": { "*": false },
+        "files.autoSave": "onFocusChange",
+        "files.trimTrailingWhitespace": true,
+        "files.insertFinalNewline": true,
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "eslint.useFlatConfig": true
+      }
+    }
+  },
+
+  "postCreateCommand": "npm ci --no-audit --no-fund",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": { "label": "Aplicação Next.js", "onAutoForward": "notify" }
+  }
+}

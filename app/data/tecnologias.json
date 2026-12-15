@@ -1,0 +1,100 @@
+[
+  {
+    "id": 1,
+    "title": "HTML",
+    "image": "/tecnologias/html.svg",
+    "description": "Linguagem de marcação que dá estrutura e significado aos conteúdos de uma página Web.",
+    "rating": 5
+  },
+  {
+    "id": 2,
+    "title": "CSS",
+    "image": "/tecnologias/css.svg",
+    "description": "Linguagem de estilos: seletores, modelo de caixa, Flexbox, Grid e design responsivo.",
+    "rating": 5
+  },
+  {
+    "id": 3,
+    "title": "Tailwind CSS",
+    "image": "/tecnologias/tailwind-css.svg",
+    "description": "Estilos com classes utilitárias escritas diretamente no JSX, sem sair do componente.",
+    "rating": 4
+  },
+  {
+    "id": 4,
+    "title": "JavaScript",
+    "image": "/tecnologias/javascript.svg",
+    "description": "Linguagem que dá comportamento à página: eventos, DOM, arrays, localStorage e fetch.",
+    "rating": 5
+  },
+  {
+    "id": 5,
+    "title": "TypeScript",
+    "image": "/tecnologias/typescript.svg",
+    "description": "JavaScript com tipos: apanha erros antes de a aplicação correr.",
+    "rating": 5
+  },
+  {
+    "id": 6,
+    "title": "JSON",
+    "image": "/tecnologias/json.svg",
+    "description": "Formato de texto para trocar e guardar dados, lido com JSON.parse e escrito com JSON.stringify.",
+    "rating": 4
+  },
+  {
+    "id": 7,
+    "title": "API RESTful",
+    "image": "/tecnologias/api-restful.svg",
+    "description": "Interface que expõe dados por pedidos HTTP (GET, POST, PUT, PATCH, DELETE).",
+    "rating": 4
+  },
+  {
+    "id": 8,
+    "title": "Swagger",
+    "image": "/tecnologias/swagger.svg",
+    "description": "Documentação interativa (OpenAPI) onde se experimentam os endpoints de uma API.",
+    "rating": 3
+  },
+  {
+    "id": 9,
+    "title": "GitHub",
+    "image": "/tecnologias/github.svg",
+    "description": "Plataforma para guardar o código com Git e colaborar através de repositórios.",
+    "rating": 4
+  },
+  {
+    "id": 10,
+    "title": "Codespaces",
+    "image": "/tecnologias/codespaces.svg",
+    "description": "Ambiente de desenvolvimento na nuvem, com o VS Code a correr no browser.",
+    "rating": 4
+  },
+  {
+    "id": 11,
+    "title": "GitHub Pages",
+    "image": "/tecnologias/github-pages.svg",
+    "description": "Alojamento gratuito de sites estáticos a partir de um repositório do GitHub.",
+    "rating": 4
+  },
+  {
+    "id": 12,
+    "title": "React.js",
+    "image": "/tecnologias/react.svg",
+    "description": "Biblioteca para construir interfaces com componentes, props, estado e hooks.",
+    "rating": 5
+  },
+  {
+    "id": 13,
+    "title": "Next.js",
+    "image": "/tecnologias/nextjs.svg",
+    "description": "Framework sobre o React com rotas por pastas, renderização no servidor e rotas de API.",
+    "rating": 5
+  },
+  {
+    "id": 14,
+    "title": "Vercel",
+    "image": "/tecnologias/vercel.svg",
+    "description": "Plataforma que publica a aplicação Next.js a cada push no GitHub.",
+    "rating": 4
+  }
+]
