@@ -6,7 +6,8 @@ Autor: Jânio Kevin Luduvice Almeida (a22505781).
 
 ## Aplicação em produção
 
-- **Vercel:** _por preencher depois do deploy (ver "Deploy na Vercel")._
+- **Vercel:** https://lab-9-ten.vercel.app
+- **Repositório:** https://github.com/janio-almeida-a22505781/lab-9
 
 ## Como correr
 
