@@ -62,7 +62,7 @@ Cada componente segue as secções de comentários do GitBook: `A. Gestão de Es
 - A API devolve o preço como texto e a imagem como caminho relativo; são convertidos em `lib/deisishop.ts`.
 - As imagens da API usam `unoptimized`: o servidor Node não valida a cadeia de certificados da API, mas o browser valida.
 - `cacheComponents` e `partialPrefetching` estão desligados em `next.config.ts` para seguir o GitBook (`new Date()` no layout e rotas dinâmicas).
-- O `localStorage` é lido com `useSyncExternalStore` (`hooks/useLocalStorage.ts`) para não dar diferenças entre servidor e browser.
+- O `localStorage` usa o padrão das aulas (`hooks/useLocalStorage.ts`): um `useState`, um `useEffect` que lê o valor guardado ao carregar a página e outro que o guarda quando muda.
 - Chaves do `localStorage`: `likes-<chave>`, `likes-tecnologia-<título>`, `contador`, `tarefas` e `lab11-cart`.
 
 ## Deploy na Vercel

@@ -27,7 +27,7 @@ This repository is the React and Next.js project for the Web Interfaces course (
 - `cacheComponents` and `partialPrefetching` are off in [next.config.ts](next.config.ts) so that `new Date()` in the layout and dynamic routes work as in the GitBook.
 - API images use `unoptimized`: the Node server does not validate the API certificate chain, but browsers do.
 - The API returns `price` as text and `image` as a relative path; convert with `Number()` and `urlImagem()` ([lib/deisishop.ts](lib/deisishop.ts)).
-- `useLocalStorage` ([hooks/useLocalStorage.ts](hooks/useLocalStorage.ts)) wraps `localStorage` with `useSyncExternalStore`, which avoids `setState` inside `useEffect` (lint rule `react-hooks/set-state-in-effect`). The only intentional exception is the search effect in `app/produtos/page.tsx`, which follows the Lab 11 GitBook and carries an `eslint-disable` with the reason.
+- `useLocalStorage` ([hooks/useLocalStorage.ts](hooks/useLocalStorage.ts)) follows the pattern from the classes: `useState` plus one `useEffect` that reads `localStorage` on load and another that saves it when the value changes. It carries an `eslint-disable` for `react-hooks/set-state-in-effect`, as does the search effect in `app/produtos/page.tsx` (Lab 11 GitBook). Both explain the reason in the comment.
 
 ## Validation
 

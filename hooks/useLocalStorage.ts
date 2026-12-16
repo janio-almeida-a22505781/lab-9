@@ -1,75 +1,48 @@
 'use client';
 
-import { useCallback, useMemo, useSyncExternalStore } from 'react';
+import { useEffect, useState } from 'react';
 
-// Evento próprio para avisar os componentes da mesma página quando o localStorage muda
-// (o evento "storage" do browser só dispara noutros separadores).
-const eventoAlteracao = 'local-storage-alterado';
-
-function subscrever(aoAlterar: () => void) {
-  window.addEventListener('storage', aoAlterar);
-  window.addEventListener(eventoAlteracao, aoAlterar);
-
-  return () => {
-    window.removeEventListener('storage', aoAlterar);
-    window.removeEventListener(eventoAlteracao, aoAlterar);
-  };
-}
-
-function lerTexto(chave: string) {
-  try {
-    return localStorage.getItem(chave);
-  } catch (erro) {
-    console.error('Não foi possível ler o localStorage.', erro);
-    return null;
-  }
-}
-
-// RECEITA: localStorage em React com JSON.
-// Funciona como o useState, mas o valor fica guardado e sobrevive a recarregar a página.
-// Usa o useSyncExternalStore para ler o localStorage sem dar diferenças entre o servidor
-// (onde não existe localStorage) e o browser.
+// RECEITA: localStorage em React com useState + useEffect.
+// Usa-se como o useState, mas o valor fica guardado no localStorage e sobrevive a recarregar a página.
+// Como no contador das aulas: um useEffect lê o valor guardado ao carregar a página e outro
+// guarda-o sempre que o valor muda.
 export function useLocalStorage<T>(chave: string, valorInicial: T) {
-  const textoInicial = JSON.stringify(valorInicial);
-  const texto = useSyncExternalStore(
-    subscrever,
-    () => lerTexto(chave),
-    () => null,
-  );
+  // A. Gestão de Estados
+  const [valor, setValor] = useState<T>(valorInicial);
+  // Só se guarda depois de ler o valor guardado; senão o valor inicial apagava-o ao carregar a página.
+  const [carregado, setCarregado] = useState(false);
 
-  const valor = useMemo<T>(() => {
+  // F. Efeitos
+  // 1. Ao carregar a página: lê o valor guardado (se existir).
+  // O localStorage só existe no browser, por isso a leitura é feita num useEffect.
+  /* eslint-disable react-hooks/set-state-in-effect -- padrão das aulas: ler o localStorage num useEffect */
+  useEffect(() => {
     try {
-      return JSON.parse(texto ?? textoInicial) as T;
+      const guardado = localStorage.getItem(chave);
+
+      if (guardado !== null) {
+        setValor(JSON.parse(guardado) as T);
+      }
     } catch (erro) {
-      console.error(`Valor inválido no localStorage (${chave}).`, erro);
-      return JSON.parse(textoInicial) as T;
+      console.error(`Não foi possível ler o localStorage (${chave}).`, erro);
     }
-  }, [chave, texto, textoInicial]);
 
-  const definirValor = useCallback(
-    (novoValor: T | ((anterior: T) => T)) => {
-      let atual: T;
+    setCarregado(true);
+  }, [chave]);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
-      try {
-        atual = JSON.parse(lerTexto(chave) ?? textoInicial) as T;
-      } catch {
-        atual = JSON.parse(textoInicial) as T;
-      }
+  // 2. Sempre que o valor muda: guarda-o.
+  useEffect(() => {
+    if (!carregado) {
+      return;
+    }
 
-      const proximo =
-        typeof novoValor === 'function' ? (novoValor as (a: T) => T)(atual) : novoValor;
+    try {
+      localStorage.setItem(chave, JSON.stringify(valor));
+    } catch (erro) {
+      console.error('Não foi possível guardar no localStorage.', erro);
+    }
+  }, [chave, valor, carregado]);
 
-      try {
-        localStorage.setItem(chave, JSON.stringify(proximo));
-      } catch (erro) {
-        console.error('Não foi possível guardar no localStorage.', erro);
-        return;
-      }
-
-      window.dispatchEvent(new Event(eventoAlteracao));
-    },
-    [chave, textoInicial],
-  );
-
-  return [valor, definirValor] as const;
+  return [valor, setValor] as const;
 }
